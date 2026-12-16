@@ -1,0 +1,20 @@
+# Machine-generated: never under version control
+.venv/
+__pycache__/
+paper/figures/
+paper/values.tex
+paper/table.tex
+paper/*.pdf
+!paper/orcid.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.bbl
+paper/*.blg
+# Raw simulation output stays on the cluster
+*.e
+*_csv_journal.csv
+*_checkpoint_cp/
+.DS_Store

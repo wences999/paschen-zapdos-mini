@@ -1,0 +1,94 @@
+%=================================================================
+% Short note: five-point Paschen curve of argon with ZAPDOS.
+% Numbers and the figure come from ../results/paschen_zapdos.csv through
+% make_figures.py (values.tex, table.tex, figures/fig_paschen.pdf).
+%=================================================================
+\documentclass{iopjournal}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\graphicspath{{figures/}}
+
+\makeatletter
+\fancyhead[L]{{\small \sf Technical note}}
+\fancyhead[R]{G W Zarate Segura}
+\makeatother
+
+\input{values}
+
+\begin{document}
+
+\articletype{Technical note}
+
+\title{A Five-Point Paschen Curve of Argon from a One-Dimensional ZAPDOS Fluid Model}
+
+\author{Guillermo Wenceslao Zarate Segura$^{1,2}$\orcid{0000-0001-9763-1885}}
+
+\affil{$^1$Physics Section, Pontificia Universidad Cat\'olica del Per\'u, 15088 Lima, Per\'u}
+
+\affil{$^2$Department of Physics ``Giuseppe Occhialini'', University of Milano-Bicocca, 20126 Milano, Italy}
+
+\keywords{Paschen curve, gas breakdown, argon, fluid model, ZAPDOS, MOOSE}
+
+\begin{abstract}
+The direct-current breakdown voltage of argon between plane-parallel electrodes separated by 1~cm is computed at \npoints{} values of the pressure--gap product, from \pdlo{} to \pdhi{}~Torr\,cm, with a one-dimensional drift--diffusion--energy model built on the ZAPDOS framework and an effective secondary-electron yield $\gamma=\gammaval$. Breakdown is detected on a voltage staircase as the onset of a self-sustained discharge, and the resulting breakdown voltages, \vblo--\vbhi~V, are summarised by the Townsend breakdown law with $A=\fitA\pm\fitdA$~cm$^{-1}$\,Torr$^{-1}$ and $B=\fitB\pm\fitdB$~V\,cm$^{-1}$\,Torr$^{-1}$. The note documents a small, fully reproducible calculation whose inputs, analysis and manuscript are kept under version control.
+\end{abstract}
+
+\section{Introduction}
+
+The voltage needed to break down a gas between plane-parallel electrodes depends, to first order, on the product of pressure and gap, $pd$~\cite{Paschen1889}. Townsend's avalanche theory gives the breakdown condition $\gamma[\exp(\alpha d)-1]=1$, where $\alpha$ is the first ionization coefficient and $\gamma$ the effective secondary-electron yield of the cathode~\cite{Townsend1910,Raizer1991}. With the empirical form $\alpha/p=A\exp(-Bp/E)$ this condition yields the Paschen law
+\begin{equation}
+  V_b=\frac{B\,pd}{\ln(A\,pd)-\ln\left[\ln\left(1+1/\gamma\right)\right]},
+  \label{eq:paschen}
+\end{equation}
+which has a minimum $V_{\min}=e\,B\ln(1+1/\gamma)/A$ at $(pd)_{\min}=e\ln(1+1/\gamma)/A$. Fluid models replace the local field approximation behind equation~\eqref{eq:paschen} with transport and rate coefficients that depend on the electron mean energy, so their breakdown voltages need not follow it exactly~\cite{Lieberman2005}. This note reports a deliberately small calculation, five points of the argon curve, intended as a reproducible example of the full workflow, from simulation input to manuscript.
+
+\section{Model and method}
+
+The discharge is described by the one-dimensional drift--diffusion equations for electrons and Ar$^+$ ions, an electron energy equation in the local mean energy approximation, and Poisson's equation, solved with ZAPDOS on the MOOSE finite-element framework~\cite{Lindsay2016,Permann2020}. Transport and ionization coefficients are tabulated as functions of the electron mean energy from BOLSIG$+$~\cite{Hagelaar2005}. The gap is $d=1$~cm, discretised with 800 elements, the gas temperature is 273~K, and the cathode emits secondary electrons with $\gamma=\gammaval$. The electrodes are connected to the source through a 100~k$\Omega$ ballast resistor. The applied voltage rises in steps of 10~V, each held for 0.5~ms, while a weak uniform background source provides seed electrons and is switched off after the last step. A step is counted as a discharge when, over its final 20\%, the cathode conduction current exceeds 1~$\mu$A and the gap-integrated ionization source exceeds the background source by three orders of magnitude. The breakdown voltage is then bracketed between the last step without discharge and the first step with discharge, and is quoted as the midpoint, with half the step as uncertainty.
+
+\section{Results}
+
+Table~\ref{tab:vb} lists the brackets and figure~\ref{fig:paschen} shows the resulting curve. Over \pdlo--\pdhi~Torr\,cm the breakdown voltage spans \vblo--\vbhi~V. A weighted fit of equation~\eqref{eq:paschen} with $\gamma$ fixed gives $A=\fitA\pm\fitdA$~cm$^{-1}$\,Torr$^{-1}$ and $B=\fitB\pm\fitdB$~V\,cm$^{-1}$\,Torr$^{-1}$, which place the minimum at $(pd)_{\min}\approx\pdmin$~Torr\,cm and $V_{\min}\approx\vmin$~V. These constants describe the fluid model at this yield; they are effective values of the computed curve and are not intended to replace measured coefficients for argon.
+
+\begin{table}[ht]
+  \centering
+  \caption{Breakdown brackets $U_-<V_b\le U_+$ of argon for $d=1$~cm and $\gamma=\gammaval$.}
+  \label{tab:vb}
+  \begin{tabular}{ccc}
+    \toprule
+    $pd$ (Torr\,cm) & $U_-$ (V) & $U_+$ (V) \\
+    \midrule
+    \csname @@input\endcsname table.tex
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.78\linewidth]{fig_paschen}
+  \caption{Breakdown voltage of argon computed with ZAPDOS for $d=1$~cm and $\gamma=\gammaval$ (symbols; bars span the 10~V bracket) and the fitted Townsend law, equation~\eqref{eq:paschen} (line).}
+  \label{fig:paschen}
+\end{figure}
+
+\section{Conclusion}
+
+Five ZAPDOS calculations are enough to trace the characteristic shape of the argon Paschen curve, with a minimum near \pdmin~Torr\,cm and a breakdown voltage that grows on both sides of it. The input file, the case generator, the classification script and this manuscript are stored together in one repository, and the document is rebuilt automatically from the result table, so that any change in the data propagates to the numbers, the table and the figure of the note.
+
+\section*{Data availability}
+The input file, scripts and result table are available in the repository that hosts this note.
+
+\begin{thebibliography}{9}
+\bibitem{Paschen1889} Paschen F 1889 Ueber die zum Funken\"ubergang in Luft, Wasserstoff und Kohlens\"aure bei verschiedenen Drucken erforderliche Potentialdifferenz \textit{Ann. Phys.} \textbf{273} 69--96
+\bibitem{Townsend1910} Townsend J S 1910 \textit{The Theory of Ionization of Gases by Collision} (London: Constable)
+\bibitem{Raizer1991} Raizer Y P 1991 \textit{Gas Discharge Physics} (Berlin: Springer)
+\bibitem{Lieberman2005} Lieberman M A and Lichtenberg A J 2005 \textit{Principles of Plasma Discharges and Materials Processing} 2nd edn (Hoboken, NJ: Wiley)
+\bibitem{Lindsay2016} Lindsay A, Graves D and Shannon S 2016 Fully coupled simulation of the plasma liquid interface and interfacial coefficient effects \textit{J. Phys. D: Appl. Phys.} \textbf{49} 235204
+\bibitem{Permann2020} Permann C J \textit{et al} 2020 MOOSE: enabling massively parallel multiphysics simulation \textit{SoftwareX} \textbf{11} 100430
+\bibitem{Hagelaar2005} Hagelaar G J M and Pitchford L C 2005 Solving the Boltzmann equation to obtain electron transport coefficients and rate coefficients for fluid models \textit{Plasma Sources Sci. Technol.} \textbf{14} 722--733
+\end{thebibliography}
+
+\end{document}
