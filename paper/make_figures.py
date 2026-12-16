@@ -43,6 +43,9 @@ macros = {
     "pdlo": f"{pd.min():g}", "pdhi": f"{pd.max():g}",
     "vblo": f"{vb.min():.0f}", "vbhi": f"{vb.max():.0f}",
     "pdvmin": f"{pd[np.argmin(vb)]:g}",
+    "vbleft": f"{vb[0]:.0f}",
+    "pdratio": f"{pd[-1] / pd[np.argmin(vb)]:.1f}",
+    "vbratio": f"{vb[-1] / vb.min():.1f}",
 }
 (HERE / "values.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in macros.items()))
 

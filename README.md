@@ -12,7 +12,11 @@ code built on the [MOOSE](https://mooseframework.inl.gov) framework: one-dimensi
 of electrons and Ar⁺ ions, an electron energy equation and Poisson's equation, with coefficients
 from BOLSIG+. The applied voltage is raised in 10 V steps until a self-sustained discharge appears.
 
-**Paper (PDF):** results in progress.
+![Paschen curve of argon computed with ZAPDOS](docs/simulation.png)
+
+The breakdown voltage has its minimum, about 165 V, near *pd* = 0.6 Torr cm and rises on both sides.
+
+**Paper (PDF):** [paschen_zapdos_mini.pdf](https://github.com/wences999/paschen-zapdos-mini/releases/download/v1.0/paschen_zapdos_mini.pdf)
 
 | Folder | Content |
 |---|---|
