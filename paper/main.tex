@@ -34,7 +34,7 @@
 \keywords{Paschen curve, gas breakdown, argon, fluid model, ZAPDOS, MOOSE}
 
 \begin{abstract}
-The direct-current breakdown voltage of argon between plane-parallel electrodes separated by 1~cm is computed at \npoints{} values of the pressure--gap product, from \pdlo{} to \pdhi{}~Torr\,cm, with a one-dimensional drift--diffusion--energy model built on the ZAPDOS framework and an effective secondary-electron yield $\gamma=\gammaval$. Breakdown is detected on a voltage staircase as the onset of a self-sustained discharge, and the resulting breakdown voltages, \vblo--\vbhi~V, are summarised by the Townsend breakdown law with $A=\fitA\pm\fitdA$~cm$^{-1}$\,Torr$^{-1}$ and $B=\fitB\pm\fitdB$~V\,cm$^{-1}$\,Torr$^{-1}$. The note documents a small, fully reproducible calculation whose inputs, analysis and manuscript are kept under version control.
+The direct-current breakdown voltage of argon between plane-parallel electrodes separated by 1~cm is computed at \npoints{} values of the pressure--gap product, from \pdlo{} to \pdhi{}~Torr\,cm, with a one-dimensional drift--diffusion--energy model built on the ZAPDOS framework and an effective secondary-electron yield $\gamma=\gammaval$. Breakdown is detected on a voltage staircase as the onset of a self-sustained discharge, and the resulting breakdown voltages lie between \vblo{} and \vbhi~V, with the lowest value at \pdvmin~Torr\,cm. The note documents a small, reproducible calculation whose inputs, analysis and manuscript are kept under version control.
 \end{abstract}
 
 \section{Introduction}
@@ -52,7 +52,7 @@ The discharge is described by the one-dimensional drift--diffusion equations for
 
 \section{Results}
 
-Table~\ref{tab:vb} lists the brackets and figure~\ref{fig:paschen} shows the resulting curve. Over \pdlo--\pdhi~Torr\,cm the breakdown voltage spans \vblo--\vbhi~V. A weighted fit of equation~\eqref{eq:paschen} with $\gamma$ fixed gives $A=\fitA\pm\fitdA$~cm$^{-1}$\,Torr$^{-1}$ and $B=\fitB\pm\fitdB$~V\,cm$^{-1}$\,Torr$^{-1}$, which place the minimum at $(pd)_{\min}\approx\pdmin$~Torr\,cm and $V_{\min}\approx\vmin$~V. These constants describe the fluid model at this yield; they are effective values of the computed curve and are not intended to replace measured coefficients for argon.
+Table~\ref{tab:vb} lists the brackets and figure~\ref{fig:paschen} shows the resulting curve. Over \pdlo--\pdhi~Torr\,cm the breakdown voltage spans \vblo--\vbhi~V. The lowest breakdown voltage, \vblo~V, occurs at \pdvmin~Torr\,cm; towards lower $pd$ the voltage rises steeply, as expected on the left branch of the Paschen curve, and towards higher $pd$ it grows more slowly, approximately in proportion to $pd$ as predicted by equation~\eqref{eq:paschen}.
 
 \begin{table}[ht]
   \centering
@@ -70,13 +70,13 @@ Table~\ref{tab:vb} lists the brackets and figure~\ref{fig:paschen} shows the res
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.78\linewidth]{fig_paschen}
-  \caption{Breakdown voltage of argon computed with ZAPDOS for $d=1$~cm and $\gamma=\gammaval$ (symbols; bars span the 10~V bracket) and the fitted Townsend law, equation~\eqref{eq:paschen} (line).}
+  \caption{Breakdown voltage of argon computed with ZAPDOS for $d=1$~cm and $\gamma=\gammaval$. Symbols mark the midpoint of each bracket and bars span the 10~V step; the line only guides the eye.}
   \label{fig:paschen}
 \end{figure}
 
 \section{Conclusion}
 
-Five ZAPDOS calculations are enough to trace the characteristic shape of the argon Paschen curve, with a minimum near \pdmin~Torr\,cm and a breakdown voltage that grows on both sides of it. The input file, the case generator, the classification script and this manuscript are stored together in one repository, and the document is rebuilt automatically from the result table, so that any change in the data propagates to the numbers, the table and the figure of the note.
+Five ZAPDOS calculations are enough to trace the characteristic shape of the argon Paschen curve, with a minimum near \pdvmin~Torr\,cm and a breakdown voltage that grows on both sides of it. The input file, the case generator, the classification script, the result table and this manuscript are stored together in one repository.
 
 \section*{Data availability}
 The input file, scripts and result table are available in the repository that hosts this note.
