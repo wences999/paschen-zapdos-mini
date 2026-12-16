@@ -1,20 +1,21 @@
 # A five-point Paschen curve of argon with ZAPDOS
 
-**Paper (always the latest build):**
-[paschen_zapdos_mini.pdf](https://github.com/wences999/paschen-zapdos-mini/releases/latest/download/paschen_zapdos_mini.pdf)
+A small, self-contained piece of my doctoral research on direct-current gas breakdown
+(Pontificia Universidad Católica del Perú and University of Milano-Bicocca).
 
-Direct-current breakdown of argon between plane-parallel electrodes (d = 1 cm, γ = 0.10) at
-pd = 0.3, 0.6, 1, 2 and 5 Torr cm, computed with the one-dimensional ZAPDOS fluid model.
+It computes the breakdown voltage of argon between plane-parallel electrodes 1 cm apart at five
+values of the pressure–gap product, *pd* = 0.3, 0.6, 1, 2 and 5 Torr cm, and summarises them in a
+short note.
+
+The simulations use [ZAPDOS](https://github.com/shannon-lab/zapdos), an open-source plasma fluid
+code built on the [MOOSE](https://mooseframework.inl.gov) framework: one-dimensional drift–diffusion
+of electrons and Ar⁺ ions, an electron energy equation and Poisson's equation, with coefficients
+from BOLSIG+. The applied voltage is raised in 10 V steps until a self-sustained discharge appears.
+
+**Paper (PDF):** results in progress.
 
 | Folder | Content |
 |---|---|
-| `simulation/` | ZAPDOS input file, case generator, Slurm batch script, breakdown classifier |
-| `results/` | `paschen_zapdos.csv`: breakdown bracket of each case (the only data the paper uses) |
-| `paper/` | manuscript (`main.tex`, IOP class) and `make_figures.py` (figure, table and numbers) |
-
-Every push that changes `results/` or `paper/` rebuilds the PDF with GitHub Actions and publishes
-it at the link above. Figures, numbers and the PDF are generated, never committed.
-
-Reproduce: `python3 simulation/make_cases.py <run_dir>`, then
-`sbatch --array=0-4 --export=ALL,RUN=<run_dir> simulation/batch.sbatch`, then
-`python3 simulation/classify.py <run_dir> results/paschen_zapdos.csv`.
+| `simulation/` | ZAPDOS input file and the scripts that generate, run and classify the five cases |
+| `results/` | breakdown voltage of each case |
+| `paper/` | LaTeX manuscript and figure script |
